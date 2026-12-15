@@ -1,0 +1,62 @@
+{
+  "name": "duggu",
+  "productName": "Duggu",
+  "version": "1.0.0",
+  "description": "Duggu, a small fluffy white dog who lives on your Windows taskbar.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "pack:win": "node ../tools/pack-win.mjs",
+    "installer": "npm run pack:win && electron-builder --prepackaged ../dist/Duggu-win32-x64 --win nsis --x64"
+  },
+  "dependencies": {
+    "koffi": "2.16.4",
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "author": "devamparmar009",
+  "license": "MIT",
+  "homepage": "https://github.com/devamparmar009/duggu-desktop-dog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devamparmar009/duggu-desktop-dog.git"
+  },
+  "build": {
+    "appId": "com.duggu.desktop",
+    "productName": "Duggu",
+    "artifactName": "Duggu-Setup.exe",
+    "directories": {
+      "output": "../dist/installer"
+    },
+    "asar": false,
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/duggu.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Duggu",
+      "deleteAppDataOnUninstall": true,
+      "installerIcon": "assets/duggu.ico",
+      "uninstallerIcon": "assets/duggu.ico"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Duggu</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self'; style-src 'self' 'unsafe-inline'">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  /* only when previewing in an ordinary browser: ?bg paints a dark desktop under the dog */
+  body.bg { background: linear-gradient(#1b2030, #232a3d); }
+  body.bg::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 2px; background: #3a4560; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="pet.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+reference/
+preview/
+dist/
+node_modules/
+.DS_Store
+# private working notes (mention the real Duggu story); keep local
+GLOSSARY.md
+prompts/
